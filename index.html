@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Study Planner - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>📚 Smart Study Planner</h1>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="planner.html">Planner</a></li>
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h2>Welcome</h2>
+    <p>This planner helps you organize your study schedule and track your progress across all subjects.</p>
+
+    <section id="subjects">
+      <h2>Subjects</h2>
+      <div class="subject-grid">
+        <div class="subject-card">
+          <a href="https://www.w3schools.com/html/" target="_blank">HTML</a>
+        </div>
+        <div class="subject-card">
+          <a href="https://www.geeksforgeeks.org/dsa/introduction-of-object-oriented-programming/" target="_blank">OOP</a>
+        </div>
+        <div class="subject-card">
+          <a href="https://www.geeksforgeeks.org/data-analysis/data-analysis-tutorial/" target="_blank">IDA</a>
+        </div>
+        <div class="subject-card">
+          <a href="https://www.geeksforgeeks.org/digital-logic/digital-electronics-logic-design-tutorials/" target="_blank">DE</a>
+        </div>
+        <div class="subject-card">
+          <a href="https://www.britannica.com/science/physics-science" target="_blank">Physics</a>
+        </div>
+        <div class="subject-card">
+          <a href="https://en.wikipedia.org/wiki/Mathematics" target="_blank">Mathematics</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section id="quoteBox">
+    <h2>✨ Daily Motivation</h2>
+    <p id="quoteText"></p>
+  </section>
+
+  <footer>
+    <p>Atharva R. Pawar — Smart Study Planner</p>
+  </footer>
+
+  <script>
+    const quotes = [
+      "Stay consistent, success will follow.",
+      "Small steps every day lead to big results.",
+      "Discipline beats motivation.",
+      "Focus on progress, not perfection."
+    ];
+    document.getElementById("quoteText").textContent =
+      quotes[Math.floor(Math.random() * quotes.length)];
+  </script>
+
+</body>
+</html>

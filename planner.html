@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Study Planner - Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>📚 Smart Study Planner</h1>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="planner.html" class="active">Planner</a></li>
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h2>Add Task</h2>
+    <div class="form-row">
+      <input type="text" id="taskInput" placeholder="Enter task name..." />
+      <select id="subjectInput">
+        <option value="">— Subject —</option>
+        <option>HTML</option>
+        <option>OOP</option>
+        <option>IDA</option>
+        <option>DE</option>
+        <option>Physics</option>
+        <option>Mathematics</option>
+      </select>
+      <button onclick="addTask()">Add</button>
+    </div>
+
+    <h2>Task List</h2>
+    <div id="taskList">
+      <p class="empty-msg">No tasks yet. Add one above!</p>
+    </div>
+
+    <h2>Progress</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Task</th>
+          <th>Subject</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="progressBody">
+        <tr>
+          <td colspan="3" class="empty-msg">No tasks yet.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Study Timer Section -->
+    <div id="timerSection">
+      <h2>Study Timer</h2>
+      <input type="number" id="minutesInput" placeholder="Enter minutes">
+      <button id="startBtn">Start</button>
+      <button id="pauseBtn">Pause</button>
+      <button id="resetBtn">Reset</button>
+      <h3 id="timerDisplay">00:00</h3>
+    </div>
+  </main>
+
+  <footer>
+    <p>Atharva R. Pawar — Smart Study Planner</p>
+  </footer>
+
+  <script>
+    // ---------------- TASK LOGIC ----------------
+    let tasks = JSON.parse(localStorage.getItem('ssp_tasks') || '[]');
+
+    function save() {
+      localStorage.setItem('ssp_tasks', JSON.stringify(tasks));
+    }
+
+    function addTask() {
+      const name = document.getElementById('taskInput').value.trim();
+      const subject = document.getElementById('subjectInput').value || 'General';
+      if (!name) return;
+
+      tasks.push({ id: Date.now(), name, subject, done: false });
+      save();
+      render();
+
+      document.getElementById('taskInput').value = '';
+      document.getElementById('subjectInput').value = '';
+    }
+
+    function toggleTask(id) {
+      const t = tasks.find(t => t.id === id);
+      if (t) {
+        t.done = !t.done;
+        save();
+        render();
+      }
+    }
+
+    function deleteTask(id) {
+      tasks = tasks.filter(t => t.id !== id);
+      save();
+      render();
+    }
+
+    function render() {
+      const list = document.getElementById('taskList');
+      const body = document.getElementById('progressBody');
+
+      if (!tasks.length) {
+        list.innerHTML = '<p class="empty-msg">No tasks yet. Add one above!</p>';
+        body.innerHTML = '<tr><td colspan="3" class="empty-msg">No tasks yet.</td></tr>';
+      } else {
+        list.innerHTML = tasks.map(t => `
+          <div class="task-item ${t.done ? 'done' : ''}" onclick="toggleTask(${t.id})">
+            <div class="task-check">${t.done ? '✓' : ''}</div>
+            <div style="flex:1">
+              <div class="task-name">${t.name}</div>
+              <div class="task-subject">${t.subject}</div>
+            </div>
+            <button class="task-del" onclick="event.stopPropagation(); deleteTask(${t.id})">✕</button>
+          </div>
+        `).join('');
+
+        body.innerHTML = tasks.map(t => `
+          <tr>
+            <td>${t.name}</td>
+            <td>${t.subject}</td>
+            <td>
+              <span class="badge ${t.done ? 'done' : 'pending'}">
+                ${t.done ? '✅ Done' : '⏳ Pending'}
+              </span>
+            </td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    document.getElementById('taskInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') addTask();
+    });
+
+    render();
+
+    // ---------------- TIMER LOGIC ----------------
+    let timer;
+    let timeRemaining = 0;
+    let isRunning = false;
+
+    const minutesInput = document.getElementById("minutesInput");
+    const timerDisplay = document.getElementById("timerDisplay");
+    const startBtn = document.getElementById("startBtn");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function updateDisplay() {
+      let minutes = Math.floor(timeRemaining / 60);
+      let seconds = timeRemaining % 60;
+      timerDisplay.textContent =
+        String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+    }
+
+    updateDisplay(); // show 00:00 initially
+
+    startBtn.addEventListener("click", () => {
+      if (!isRunning) {
+        let minutes = parseInt(minutesInput.value) || 0;
+        if (timeRemaining <= 0) {
+          timeRemaining = minutes * 60;
+          updateDisplay();
+        }
+        timer = setInterval(() => {
+          if (timeRemaining > 0) {
+            timeRemaining--;
+            updateDisplay();
+          } else {
+            clearInterval(timer);
+            isRunning = false;
+            alert("Time’s up! Take a break.");
+          }
+        }, 1000);
+        isRunning = true;
+      }
+    });
+
+    pauseBtn.addEventListener("click", () => {
+      clearInterval(timer);
+      isRunning = false;
+    });
+
+    resetBtn.addEventListener("click", () => {
+      clearInterval(timer);
+      isRunning = false;
+      timeRemaining = 0;
+      updateDisplay();
+      minutesInput.value = "";
+    });
+  </script>
+
+</body>
+</html>

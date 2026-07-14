@@ -1,0 +1,411 @@
+/* ─── Reset ─── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ─── Base ─── */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  min-height: 100vh;
+}
+
+/* ─── Header ─── */
+header {
+  background: #16213e;
+  padding: 18px 24px;
+  border-bottom: 2px solid #0f3460;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 1.6rem;
+  color: #e94560;
+  letter-spacing: 1px;
+}
+
+/* ─── Nav ─── */
+nav {
+  background: #16213e;
+  border-bottom: 1px solid #0f3460;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  gap: 8px;
+  padding: 10px;
+}
+
+nav ul li a {
+  display: block;
+  text-decoration: none;
+  color: #a0a0b0;
+  padding: 8px 22px;
+  border: 1px solid #0f3460;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  transition: 0.2s;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+  background: #e94560;
+  border-color: #e94560;
+  color: white;
+}
+
+/* ─── Main ─── */
+main {
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* ─── Headings ─── */
+h2 {
+  font-size: 1.1rem;
+  color: #e94560;
+  margin-bottom: 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #0f3460;
+}
+
+/* ─── Welcome text ─── */
+main > p {
+  color: #a0a0b0;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+/* ─── Subjects ─── */
+.subjects-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.subject-tag {
+  background: #16213e;
+  border: 1px solid #0f3460;
+  color: #c0c0d0;
+  padding: 7px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+/* ─── Form ─── */
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.form-row input,
+.form-row select {
+  background: #16213e;
+  border: 1px solid #0f3460;
+  color: #e0e0e0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  outline: none;
+  transition: 0.2s;
+}
+
+.form-row input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.form-row select {
+  min-width: 160px;
+}
+
+.form-row input:focus,
+.form-row select:focus {
+  border-color: #e94560;
+}
+
+.form-row input::placeholder {
+  color: #555570;
+}
+
+.form-row select option {
+  background: #16213e;
+}
+
+.form-row button {
+  background: #e94560;
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.form-row button:hover {
+  background: #c73652;
+}
+
+/* ─── Task List ─── */
+#taskList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 30px;
+}
+
+.task-item {
+  background: #16213e;
+  border: 1px solid #0f3460;
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.task-item:hover {
+  border-color: #e94560;
+}
+
+.task-item.done {
+  opacity: 0.5;
+}
+
+.task-item.done .task-name {
+  text-decoration: line-through;
+  color: #888;
+}
+
+.task-check {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #0f3460;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  flex-shrink: 0;
+  transition: 0.2s;
+}
+
+.task-item.done .task-check {
+  background: #e94560;
+  border-color: #e94560;
+  color: white;
+}
+
+.task-name {
+  font-size: 0.9rem;
+}
+
+.task-subject {
+  font-size: 0.75rem;
+  color: #777790;
+}
+
+  .task-del {
+  background: none;
+  border: none;
+  color: #555570;
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: 0.2s;
+}
+
+.task-del:hover {
+  color: #e94560;
+}
+
+.empty-msg {
+  color: #555570;
+  font-size: 0.875rem;
+  text-align: center;
+  padding: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+th {
+  text-align: left;
+  padding: 10px 12px;
+  background: #16213e;
+  color: #888;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #0f3460;
+}
+
+td {
+  padding: 11px 12px;
+  border-bottom: 1px solid #0f3460;
+  color: #c0c0d0;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.badge.done {
+  background: rgba(79, 255, 130, 0.1);
+  color: #4fff82;
+}
+
+.badge.pending {
+  background: rgba(233, 69, 96, 0.1);
+  color: #e94560;
+}
+
+/* ─── Profile ─── */
+.profile-card {
+  background: #16213e;
+  border: 1px solid #0f3460;
+  border-radius: 12px;
+  padding: 28px;
+  max-width: 480px;
+}
+
+.profile-card h3 {
+  font-size: 1.1rem;
+  color: #e0e0e0;
+  margin-bottom: 16px;
+}
+
+.info-row {
+  display: flex;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #0f3460;
+  font-size: 0.875rem;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-key {
+  color: #777790;
+  min-width: 100px;
+  font-weight: 500;
+}
+
+.info-val {
+  color: #c0c0d0;
+}
+
+/* ─── Footer ─── */
+footer {
+  text-align: center;
+  padding: 18px;
+  color: #555570;
+  font-size: 0.8rem;
+  border-top: 1px solid #0f3460;
+  margin-top: 40px;
+}
+/* Timer Section */
+#timerSection {
+  background-color: #1e1e2f;   /* dark card background */
+  color: #f0f0f0;              /* light text */
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 10px;
+  width: 300px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+#timerSection h2 {
+  color: #ff4081;              /* pink accent for heading */
+  margin-bottom: 15px;
+}
+
+#minutesInput {
+  width: 80%;
+  padding: 8px;
+  margin-bottom: 15px;
+  border: none;
+  border-radius: 5px;
+  text-align: center;
+  font-size: 16px;
+}
+
+#startBtn, #pauseBtn, #resetBtn {
+  background-color: #3a3a5a;
+  color: #fff;
+  border: none;
+  padding: 8px 15px;
+  margin: 5px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#startBtn:hover { background-color: #4caf50; }  /* green for start */
+#pauseBtn:hover { background-color: #ff9800; }  /* orange for pause */
+#resetBtn:hover { background-color: #f44336; }  /* red for reset */
+
+#timerDisplay {
+  font-size: 2em;
+  font-weight: bold;
+  margin-top: 15px;
+  color: #00e5ff;              /* blue accent for timer */
+}
+.subject-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.subject-card {
+  background-color: #1e1e2f;   /* dark card background */
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  flex: 1 1 120px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+.subject-card a {
+  text-decoration: none;
+  color: #ff4081;              /* pink accent */
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.subject-card:hover {
+  transform: translateY(-5px);
+  background-color: #2a2a40;
+}
